@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nice Biryani | Premium Dark Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #d32f2f; 
+            --dark-bg: #121212; 
+            --card-bg: #1e1e1e;
+            --available: #4caf50; 
+            --accent: #ffcc00; 
+            --text-main: #ffffff;
+            --text-dim: #b0b0b0;
+        }
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            margin: 0; padding: 0; 
+            background-color: var(--dark-bg); 
+            color: var(--text-main); 
+            padding-bottom: 150px; 
+            overflow-x: hidden;
+        }
+        
+        /* HEADER ANIMATION */
+        header { 
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80'); 
+            background-size: cover; background-position: center; height: 220px; 
+            color: white; text-align: center; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            border-bottom: 3px solid var(--accent);
+            animation: slideDown 0.8s ease-out;
+        }
+        @keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+        header h1 { margin: 0; font-size: 2.5rem; color: var(--accent); text-transform: uppercase; letter-spacing: 2px; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        header p { margin: 5px 0 0; color: var(--text-dim); font-size: 0.9rem; }
+
+        .container { padding: 15px; max-width: 600px; margin: auto; }
+
+        /* SEARCH BAR STYLING */
+        .search-container {
+            position: sticky;
+            top: 15px;
+            z-index: 1000;
+            margin: 20px 0;
+            animation: fadeIn 1s ease-in;
+        }
+        #menuSearch {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 30px;
+            border: 2px solid var(--primary);
+            background: rgba(30, 30, 30, 0.95);
+            backdrop-filter: blur(10px);
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.6);
+        }
+        #menuSearch:focus { border-color: var(--accent); box-shadow: 0 0 15px var(--accent); }
+        
+        /* CATEGORY & CARD ANIMATIONS */
+        .category { 
+            background: linear-gradient(90deg, var(--primary), #b71c1c); 
+            color: white; padding: 12px 15px; font-weight: 700; 
+            margin: 35px 0 15px 0; border-radius: 8px; font-size: 1rem;
+            text-transform: uppercase; letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+        }
+
+        .menu-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 15px;
+            overflow: hidden;
+            border: 1px solid #333;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .menu-item { 
+            display: flex; justify-content: space-between; align-items: center; 
+            padding: 18px 15px; border-bottom: 1px solid #2a2a2a; 
+        }
+        .menu-item:hover { background: #252525; transform: scale(1.02); padding-left: 20px; }
+        .menu-item:last-child { border-bottom: none; }
+
+        .item-info h3 { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-main); }
+
+        .status-tag { 
+            font-size: 0.65rem; padding: 2px 8px; border-radius: 4px; 
+            font-weight: 700; display: inline-flex; align-items: center; margin-top: 6px;
+            background: rgba(76, 175, 80, 0.1); color: var(--available); border: 1px solid var(--available);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        .price { font-weight: 700; font-size: 1.1rem; color: var(--accent); min-width: 110px; text-align: right; }
+
+        /* FLOATING ACTION BUTTONS ANIMATION */
+        .fixed-order-container { 
+            position: fixed; bottom: 25px; left: 0; width: 100%; 
+            display: flex; flex-direction: column; align-items: center; 
+            z-index: 9999; padding: 0 20px; gap: 10px;
+            animation: slideUp 0.8s ease-out;
+        }
+        @keyframes slideUp { from { transform: translateY(100px); } to { transform: translateY(0); } }
+
+        .btn-flex { display: flex; gap: 12px; width: 100%; max-width: 450px; }
+        
+        .order-btn { 
+            flex: 2; background: #25d366; color: white; text-align: center; padding: 16px; 
+            text-decoration: none; border-radius: 15px; font-weight: 700; font-size: 1.1rem;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        .order-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(37, 211, 102, 0.6); }
+
+        .call-btn { 
+            flex: 1; background: var(--accent); color: #000; text-align: center; padding: 16px; 
+            text-decoration: none; border-radius: 15px; font-weight: 700; font-size: 1.1rem;
+            display: flex; justify-content: center; align-items: center; gap: 8px;
+            box-shadow: 0 10px 25px rgba(255, 204, 0, 0.4);
+        }
+        .call-btn:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(255, 204, 0, 0.6); }
+
+        .map-card { border-radius: 15px; overflow: hidden; border: 2px solid var(--primary); margin: 30px 0; opacity: 0.9; }
+        .map-card:hover { opacity: 1; border-color: var(--accent); }
+
+        .footer { text-align: center; padding: 30px 20px; color: var(--text-dim); font-size: 0.85rem; border-top: 1px solid #333; margin-top: 40px; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Nice Biryani</h1>
+    <p>📍 Buddha Chowk, Biratnagar</p>
+</header>
+
+<div class="container">
+
+    <div class="search-container">
+        <input type="text" id="menuSearch" placeholder="🔍 Search biryani, momo, lassi..." onkeyup="filterMenu()">
+    </div>
+
+    <div class="menu-section">
+        <div class="category">🥤 Summer Special Lassi</div>
+        <div class="menu-card">
+            <div class="menu-item"><div class="item-info"><h3>Banana Lassi</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 120</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Mango Lassi</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 120</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Strawberry Lassi</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 120</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Chocolate Lassi</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 120</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Plain Sweet Lassi</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 100</div></div>
+        </div>
+
+        <div class="category">🍹 Mocktails & Refreshments</div>
+        <div class="menu-card">
+            <div class="menu-item"><div class="item-info"><h3>Blue Lagoon</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 200</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Mint Mojito</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 175</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Strawberry Mojito</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 175</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Iced Lemon Tea</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 175</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Masala Coke</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 100</div></div>
+        </div>
+
+        <div class="category">🍱 Khana Set / Thali</div>
+        <div class="menu-card">
+            <div class="menu-item"><div class="item-info"><h3>Mutton Khana (4 Roti/Rice)</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 450</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Chicken Khana Set</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 350</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Fish Khana Set</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 350</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Veg Khana Set</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 295</div></div>
+        </div>
+
+        <div class="category">🥟 Momo Specials</div>
+        <div class="menu-card">
+            <div class="menu-item"><div class="item-info"><h3>Chicken Jhol Momo</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 250</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Chicken Fry Momo</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 220</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Chicken Steam Momo</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 200</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Veg Steam Momo</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 150</div></div>
+        </div>
+
+        <div class="category">🥘 Indian Curry Special</div>
+        <div class="menu-card">
+            <div class="menu-item"><div class="item-info"><h3>Chicken Korma</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 350</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Shahi Paneer</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 350</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Mutton Curry</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 300</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Karahi Paneer</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">NPR : 300</div></div>
+        </div>
+
+        <div class="category">🍛 Signature Biryani</div>
+        <div class="menu-card">
+            <div class="menu-item"><div class="item-info"><h3>Chicken Biryani</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">Ask</div></div>
+            <div class="menu-item"><div class="item-info"><h3>Mutton Biryani</h3><span class="status-tag">● AVAILABLE</span></div><div class="price">Ask</div></div>
+        </div>
+    </div>
+
+    <h3 style="text-align: center; color: var(--accent); margin-top: 40px;">📍 Visit Us</h3>
+    <div class="map-card">
+        <iframe 
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1784.814238714041!2d87.2796!3d26.4525!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjbCsDI3JzA5LjAiTiA4N8KwMTYnNDYuNiJF!5e0!3m2!1sen!2snp!4v1700000000000" 
+            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+    </div>
+
+    <div class="footer">
+        <p><strong>NICE BIRYANI</strong><br>Buddha Chowk, Biratnagar<br>Phone: 9819761135</p>
+        <p style="margin-top:10px; font-size: 0.7rem; opacity: 0.5;">Developed for Nice Biryani</p>
+    </div>
+
+</div>
+
+<div class="fixed-order-container">
+    <div class="btn-flex">
+        <a href="https://wa.me/9779819761135?text=Hello%20Nice%20Biryani,%20I%20want%20to%20place%20an%20order" class="order-btn">
+            <span>💬</span> WHATSAPP
+        </a>
+        <a href="tel:9819761135" class="call-btn">
+            <span>📞</span> CALL NOW
+        </a>
+    </div>
+</div>
+
+<script>
+    function filterMenu() {
+        let input = document.getElementById('menuSearch').value.toLowerCase();
+        let items = document.getElementsByClassName('menu-item');
+        let categories = document.getElementsByClassName('category');
+        let cards = document.getElementsByClassName('menu-card');
+
+        for (let i = 0; i < items.length; i++) {
+            let itemName = items[i].getElementsByTagName('h3')[0].innerText.toLowerCase();
+            if (itemName.includes(input)) {
+                items[i].style.display = "flex";
+            } else {
+                items[i].style.display = "none";
+            }
+        }
+        
+        for (let j = 0; j < cards.length; j++) {
+            let visibleItems = cards[j].querySelectorAll('.menu-item[style="display: flex;"]').length;
+            if (input !== "" && visibleItems === 0) {
+                cards[j].style.display = "none";
+                categories[j].style.display = "none";
+            } else {
+                cards[j].style.display = "block";
+                categories[j].style.display = "block";
+            }
+        }
+    }
+</script>
+
+</body>
+</html>
